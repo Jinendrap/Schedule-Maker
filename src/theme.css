@@ -1,0 +1,55 @@
+/* ==========================================================================
+   THEME FILE: colours, fonts, type scale and motion tokens live here.
+   Taken from the "Mila Stone" Framer template (project "SM Ref").
+   To restyle the site, change the values below. Layout is in styles.css.
+   ========================================================================== */
+:root {
+  /* colour styles */
+  --background: #000000;   /* page */
+  --surface: #161615;      /* cards, hover fills */
+  --text: #f2f2ef;         /* the only light colour */
+  --muted: #8a8a85;        /* labels and meta */
+  --line: #262624;         /* dividers and input lines */
+  --faint: #545450;        /* placeholders */
+  --ink: #0a0a0a;          /* menu panel, text on paper */
+  --paper: #f2f2ef;        /* light buttons */
+  --dim: #3c3c3a;          /* idle menu links */
+  --error: #c8402a;
+
+  /* type */
+  --font: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --features: 'blwf' 1, 'cv03' 1, 'cv04' 1, 'cv09' 1, 'cv11' 1;
+  --display-xl: 208px;
+  --display: 148px;
+  --display-s: 96px;
+  --heading: 56px;
+  --lead: 40px;
+  --title: 28px;
+  --body-l: 20px;
+  --body: 14px;
+  --label: 12px;
+  --logo: 21px;
+
+  /* layout */
+  --margin: 40px;
+  --section: 140px;
+
+  /* motion */
+  --ease: cubic-bezier(.19, 1, .22, 1);
+  --ease-roll: cubic-bezier(.7, 0, .2, 1);
+}
+
+/* tablet (810px to 1199px) */
+@media (max-width: 1199px) {
+  :root {
+    --display-xl: 140px; --display: 106px; --display-s: 70px; --heading: 44px; --lead: 32px;
+    --margin: 32px; --section: 110px;
+  }
+}
+/* phone (below 810px) */
+@media (max-width: 809px) {
+  :root {
+    --display-xl: 92px; --display: 62px; --display-s: 50px; --heading: 36px; --lead: 26px; --title: 24px; --body-l: 18px;
+    --margin: 20px; --section: 90px;
+  }
+}

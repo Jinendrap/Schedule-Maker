@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Turn your college master timetable into your personal schedule. Everything runs in your browser.">
+<title>Schedule Maker</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>html,body{background:#000;margin:0}</style>
+</head>
+<body data-step="landing">
+<div id="grain" aria-hidden="true"></div>
+<header class="top"><button class="logo" data-act="home" aria-label="Schedule Maker home">Schedule Maker</button></header>
+<button class="menu-btn" data-act="menu" aria-expanded="false" aria-controls="menu"><b>Menu</b><i></i></button>
+<nav class="menu" id="menu" aria-label="Menu"></nav>
+<main id="app"></main>
+<footer id="foot"></footer>
+<noscript>Schedule Maker needs JavaScript to run.</noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

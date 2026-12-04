@@ -1,62 +1,87 @@
 # Schedule Maker
 
-**Turn your college timetable into your personal schedule.**
+Turn a college master timetable into your own personal weekly schedule.
+Upload the timetable, pick your division, Major and Minor, and the app works out
+the rest: which subjects are core, which are electives, which specialisation each
+elective belongs to, and a combination of sections with no clashes.
 
-Upload the master timetable, select your Major, Minor and Division, and instantly see the courses and time slots relevant to you. Free, and runs entirely in your browser.
+Everything runs in the browser. Your file is never uploaded to a server.
 
-> This is a private project, not an official tool of any university. It can make mistakes, so please double-check the output against your official timetable.
+## What it does
 
----
+- Reads **Excel (.xlsx), CSV, PDF** and **images** of a timetable
+- Detects core subjects and electives automatically, and matches electives to Major/Minor
+- Picks a clash-free combination of sections and lets you browse the others (`1/5`, `2/5`, ...)
+- Shows the classroom for every class
+- Works on phones: no sideways scrolling, day-by-day view on small screens
 
-## Features
+## Run it on your computer
 
-- **Upload any timetable format:** Excel (.xlsx), CSV, text-based PDF, or a screenshot.
-- **Reads your file, guesses nothing:** days, times, courses, classes and rooms are detected from your file and shown back to you so you can fix any mistakes.
-- **Dynamic selection:** Major, Minor, Core Division (or class and electives) come from your file, not from a hardcoded list.
-- **Labelled courses:** every course is tagged as Major, Minor or Core.
-- **All options per course:** see every available slot for each course.
-- **Clash warnings:** clashes are flagged with the exact overlap.
-- **Clash-free combinations:** the app finds combinations of options that fit together.
+You need [Node.js](https://nodejs.org) 18 or newer.
 
-## How it works
-
-1. **Upload:** drop in the master timetable your college shared.
-2. **Select:** pick your Major, Minor and Core Division, or your class and electives.
-3. **Plan:** view your weekly timetable, spot clashes and choose a clash-free combination.
-
-## Privacy
-
-Your timetable stays on your device.
-
-| | |
-|---|---|
-| **Reading** | Excel, CSV and text PDFs are read inside your browser tab. Nothing is sent to a server. |
-| **Images** | Screenshots are read with an OCR engine downloaded into your browser. Your image is not uploaded. |
-| **Account** | No login, no payment, nothing saved. Close the tab and it is gone. |
-
-## Usage
-
-1. Open `schedule-maker.html` in your browser (or visit the hosted link, if available).
-2. Click **Create My Timetable** and upload your file.
-3. Review what the app read, then select your Major, Minor and Division.
-4. Browse your options and clash-free combinations.
-
-All instructions are available inside the tool. For more help, feel free to reach out.
-
-## Project structure
-
-```
-Schedule-Maker/
-├── README.md
-└── schedule-maker.html   # the entire app, single file
+```bash
+npm install
+npm run dev        # opens a local copy at http://localhost:5173
 ```
 
-## Limitations
+## Put it online (Vercel)
 
-- Output depends on how clean the uploaded timetable is. Always review the "what we read" preview and correct errors.
-- Screenshot (OCR) reading is less reliable than Excel or CSV.
-- Scanned PDFs without selectable text may not parse correctly.
+1. Push this folder to a GitHub repository.
+2. On [vercel.com](https://vercel.com) choose **Add New > Project** and pick the repository.
+3. Leave the settings as they are (Framework: Vite, Build Command: `npm run build`, Output: `dist`) and press **Deploy**.
 
-## Author
+Netlify works the same way: build command `npm run build`, publish directory `dist`.
+`vercel.json` and `public/_redirects` send unknown addresses to the app's own 404 page.
 
-Built by [Jinendra Pamecha](https://www.linkedin.com/in/jinendra-pamecha/)
+## The look and the motion
+
+The design follows the "Mila Stone" Framer template: black page, huge uppercase titles, hairline
+dividers, square markers, grain, sharp corners (32px rounding only on hover).
+
+All colours, fonts and the type scale are in `src/theme.css`. Layout and components are in
+`src/styles.css`. To apply a new design, change `theme.css` first.
+
+Animations (all in `src/motion.js` and `src/gallery.js`, all switched off for visitors who ask their
+device for reduced motion):
+
+- Intro loader: the name in the middle, a number counting to 100, then the curtain lifts
+- Orbiting bubble gallery on the home page (turns slowly, stops on hover, filters re-stage the bubbles)
+- Smooth wheel scrolling
+- Titles that rise out of a mask, panels that open like a shutter, cards that open row by row
+- Text scramble on buttons and links, letter roll on large links and the menu
+- Menu panel and animated dropdowns
+- Rotating wireframe globe on the 404 page
+
+## Project layout
+
+| File | What it holds |
+| --- | --- |
+| `src/core.js` | Timetable logic: reading layouts, core/elective detection, specialisation catalogue, clash and combination search |
+| `src/readers.js` | File readers: Excel, CSV, PDF (finds the table's grid lines), image OCR |
+| `src/main.js` | Screens, state and events |
+| `src/motion.js` | Animations: scroll, reveals, scramble, roll, grain, clock, globe, dropdowns, menu |
+| `src/gallery.js` | Home bubble gallery and the intro loader |
+| `src/theme.css` | Colours, fonts, radii |
+| `src/styles.css` | Layout and responsive rules |
+| `scripts/copy-ocr.mjs` | Copies the OCR engine into `public/ocr` before every dev/build run |
+
+## Specialisations
+
+The tool is not tied to one college. `src/core.js` holds a catalogue of about 35 specialisations
+(management, finance, data, technology, science, arts, design) with the words that identify their
+subjects. Each subject is matched to the specialisation(s) whose words fit it best. Subjects the
+catalogue cannot place are grouped by a word they share, and in the "How subjects were sorted" panel
+anyone can move a subject, change core/elective, or add their own specialisation. To add names for
+good, add a line to the `RAW` list at the top of that section.
+
+## Reading images
+
+Pictures and scanned PDFs are read with [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)
+(PP-OCRv4 models run through ONNX Runtime Web via `@gutenye/ocr-browser`). Everything runs in the
+browser and is served by the site itself, so nothing is uploaded. When the table has drawn borders it
+is read cell by cell. The first picture takes longer because about 30 MB of OCR files are downloaded
+once. The Excel or PDF file is always more reliable and much faster than a picture.
+
+## Tech
+
+Vite, plain JavaScript, SheetJS (`xlsx`), `pdfjs-dist`, PaddleOCR with `onnxruntime-web`, `morphdom`, Geist (via Fontsource).

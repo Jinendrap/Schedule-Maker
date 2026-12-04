@@ -1,0 +1,26 @@
+{
+  "name": "schedule-maker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Turn a college master timetable into your personal schedule. Runs fully in the browser.",
+  "scripts": {
+    "predev": "node scripts/copy-ocr.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-ocr.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0",
+    "@fontsource/schibsted-grotesk": "^5.3.0",
+    "@gutenye/ocr-browser": "^1.4.9",
+    "@gutenye/ocr-models": "^1.4.2",
+    "morphdom": "^2.7.8",
+    "pdfjs-dist": "^3.11.174",
+    "vite": "^5.4.21",
+    "xlsx": "^0.18.5"
+  }
+}
