@@ -15,6 +15,46 @@ Everything runs in the browser. Your file is never uploaded to a server.
 - Shows the classroom for every class
 - Works on phones: no sideways scrolling, day-by-day view on small screens
 
+## Screenshots
+
+### Home
+Pick a field to preview, or click the centre to start. The bubbles orbit slowly and a short intro plays once.
+
+![Home](docs/screenshots/01-home.png)
+
+### Upload and select
+Drop any timetable (Excel, CSV, PDF or a picture), then choose a division, Major and Minor. The lists come from the file you uploaded.
+
+![Upload](docs/screenshots/02-upload.png)
+![Choosing a Major](docs/screenshots/03-select-majors.png)
+![Selections made](docs/screenshots/04-select-ready.png)
+
+### Your timetable
+Full width, with the classroom on every class. Prev and Next browse the combinations without clashes.
+
+![Timetable](docs/screenshots/05-timetable.png)
+![Another combination](docs/screenshots/07-next-combination.png)
+
+Your courses are listed underneath. Change a section, remove a course, or switch to the list view.
+
+![Courses](docs/screenshots/06-courses.png)
+![List view](docs/screenshots/08-list-view.png)
+
+### Works for other colleges
+A plain list of subjects with sections, from a different college, sorted into many more specialisations.
+
+![Another college](docs/screenshots/10-another-college.png)
+
+### Menu
+![Menu](docs/screenshots/09-menu.png)
+
+### On a phone
+No sideways scrolling: the timetable becomes a day-by-day list.
+
+| Home | Select | Timetable | Day by day | Courses |
+| --- | --- | --- | --- | --- |
+| ![](docs/screenshots/m1-home.png) | ![](docs/screenshots/m2-select.png) | ![](docs/screenshots/m3-timetable.png) | ![](docs/screenshots/m4-agenda.png) | ![](docs/screenshots/m5-courses.png) |
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 18 or newer.

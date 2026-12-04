@@ -214,7 +214,7 @@ table.sched{border-collapse:separate;border-spacing:6px;table-layout:fixed;margi
 
 @media (max-width:1199px){header.top{grid-template-columns:200px 180px 150px 1fr}}
 @media (max-width:900px){
-  .sched-wrap,.tabs button.tab-tt{display:none}
+  table.sched{display:none}
   .agenda{display:block}
   .crs{grid-template-columns:28px 1fr}.crs>:last-child{grid-column:2}
   .lunch-opt{display:none}
