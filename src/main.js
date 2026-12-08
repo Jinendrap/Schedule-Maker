@@ -3,7 +3,7 @@ import './theme.css';
 import './styles.css';
 import {ctx,DAY_NAMES,norm,esc,normDay,parseTimePart,hourToMin,resolveRange,parseRange,parseCellTime,fmt,toMin,normCat,catClass,FIELD_RULES,FIELDS,matchHeader,detectTable,transpose,detectGrid,detectBlocks,extractInlineTime,splitSection,TITLE_RE,cleanFac,extractBlocks,RAW,CATALOG,FIELD_ORDER,STOP,normText,matchSpecs,titleCase,analyze,buildCoursesAuto,suggestCombos,disp,dispName,autoConfig,blankEntry,extractTable,parseCell,BREAK_RE,extractGrid,extractAll,itemsToGrid,toSession,buildCourses,overlap,findConflicts,findCombos} from './core.js';
 import {readFile,readPaste,kindOf} from './readers.js';
-import {initGlobalMotion,initMotion,ddHtml,setMenu,prepareRoll} from './motion.js';
+import {initGlobalMotion,initMotion,ddHtml,setMenu,prepareRoll,applyTheme,themeMode} from './motion.js';
 import {mountGallery,playIntro} from './gallery.js';
 import morphdom from 'morphdom';
 
@@ -62,7 +62,8 @@ function renderChrome(){
   const links=[['landing','Home',1],['upload','Upload',1],['select','Select',!!S.entries.length],['result','Timetable',!!S.courses.length]];
   const menu=document.getElementById('menu');
   menu.innerHTML=`<div class="menu-in"><div class="menu-links">${links.map(([to,t,ok],r)=>`<button class="ml${S.step===to||(S.step==='verify'&&to==='select')?' cur':''}" data-act="nav" data-to="${to}" data-roll style="--r:${r}"${ok?'':' disabled'}><small>[${pad2(r+1)}]</small><span class="mlt">${t}</span></button>`).join('')}</div>
-    <div class="menu-side"><div class="blk-m"><span class="label"><i class="mk"></i>Privacy</span><p>Your timetable is read in this browser tab. Nothing is uploaded.</p></div></div></div>`;
+    <div class="menu-side"><div class="blk-m"><span class="label"><i class="mk"></i>Theme</span><div class="tabs" id="theme-tabs">${['auto','light','dark'].map(k=>`<button data-act="theme" data-mode="${k}" class="${themeMode()===k?'on':''}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div></div>
+    <div class="blk-m"><span class="label"><i class="mk o"></i>Privacy</span><p>Your timetable is read in this browser tab. Nothing is uploaded.</p></div></div></div>`;
   const foot=document.getElementById('foot'); foot.innerHTML=(S.step==='landing'||S.step==='nf')?'':'<div class="foot-bot"><span>Schedule Maker</span><span>Runs in your browser. Nothing is uploaded.</span></div>';
   prepareRoll(menu);
 }const VIEWS=()=>({landing:vLanding,upload:vUpload,verify:vVerify,select:vSelect,result:vResult,nf:vNotFound})[S.step]();
@@ -99,7 +100,7 @@ const galItems=()=>FIELD_ORDER.map((f,i)=>({idx:pad2(i+1),short:f,name:f,group:F
 const NOW0='<div class="thumb">00</div><div><span class="label"><i class="mk"></i>Now showing</span><p class="body"><span class="muted">[00]</span> Schedule Maker</p><p class="muted">Works with any college timetable</p></div>';
 function setNow(it){
   const el=document.getElementById('gal-now'); if(!el) return;
-  el.innerHTML=it?`<div class="thumb">${it.idx}</div><div><span class="label"><i class="mk"></i>Now showing</span><p class="body"><span class="muted">[${it.idx}]</span> ${esc(it.name)}</p><p class="muted">${esc(it.kind)}</p></div>`:NOW0;
+  el.innerHTML=it?`<div class="thumb" style="background:var(--c${+it.idx});color:var(--c${+it.idx}-t);border-color:transparent">${it.idx}</div><div><span class="label"><i class="mk"></i>Now showing</span><p class="body"><span class="muted">[${it.idx}]</span> ${esc(it.name)}</p><p class="muted">${esc(it.kind)}</p></div>`:NOW0;
 }
 function applyGalFilter(){
   const f=S.galF||'all';
@@ -347,9 +348,9 @@ function scheduleHtml(active,conflicts){
   const parts=days.map(d=>({am:active.filter(s=>s.day===d&&s.s<L).sort((a,b)=>a.s-b.s),pm:active.filter(s=>s.day===d&&s.s>=L).sort((a,b)=>a.s-b.s)}));
   const nAm=Math.max(...parts.map(p=>p.am.length)), nPm=Math.max(...parts.map(p=>p.pm.length));
   const room=s=>s.venue||s.room?`<div class="sc-room">${esc(s.venue||s.room)}</div>`:'';
-  const cell=s=>s?`<td class="sc ${catClass(s.cat)}${clash.has(s)?' clash':''}"><div class="sc-name">${clash.has(s)?'⚠ ':''}${esc(dispName(s))}</div><div class="sc-time">${disp(s.s)}–${disp(s.e)}</div>${room(s)}<div class="sc-meta"><span class="pill">${esc(s.cat||'Other')}</span>${s.faculty?' '+esc(s.faculty):''}</div></td>`:'<td class="sc empty"></td>';
+  const cell=s=>s?`<td class="sc ${catClass(s.cat)}${clash.has(s)?' clash':''}"><div class="sc-name">${clash.has(s)?'⚠ ':''}${esc(dispName(s))}</div><div class="sc-time">${disp(s.s)}–${disp(s.e)}</div>${room(s)}<div class="sc-meta"><span class="pill ${catClass(s.cat)}">${esc(s.cat||'Other')}</span>${s.faculty?' '+esc(s.faculty):''}</div></td>`:'<td class="sc empty"></td>';
   const block=key=>Array.from({length:key==='am'?nAm:nPm},(_,i)=>`<tr>${parts.map(p=>cell(p[key][i])).join('')}</tr>`).join('');
-  const agenda=days.map((d,i)=>`<section class="ag-day"><h4>${full[d]}</h4>${parts[i].am.concat(parts[i].pm).map(s=>`<div class="ag-item ${catClass(s.cat)}${clash.has(s)?' clash':''}"><div class="ag-time">${disp(s.s)}<br>${disp(s.e)}</div><div><b>${clash.has(s)?'⚠ ':''}${esc(dispName(s))}</b>${room(s)}<div class="sc-meta"><span class="pill">${esc(s.cat||'Other')}</span>${s.faculty?' '+esc(s.faculty):''}</div></div></div>`).join('')}</section>`).join('');
+  const agenda=days.map((d,i)=>`<section class="ag-day"><h4>${full[d]}</h4>${parts[i].am.concat(parts[i].pm).map(s=>`<div class="ag-item ${catClass(s.cat)}${clash.has(s)?' clash':''}"><div class="ag-time">${disp(s.s)}<br>${disp(s.e)}</div><div><b>${clash.has(s)?'⚠ ':''}${esc(dispName(s))}</b>${room(s)}<div class="sc-meta"><span class="pill ${catClass(s.cat)}">${esc(s.cat||'Other')}</span>${s.faculty?' '+esc(s.faculty):''}</div></div></div>`).join('')}</section>`).join('');
   return `<table class="sched"><thead><tr>${days.map(d=>`<th>${full[d]}</th>`).join('')}</tr></thead><tbody>${block('am')}${nPm&&nAm?`<tr><td class="lunch" colspan="${days.length}">Lunch</td></tr>`:''}${block('pm')}</tbody></table><div class="agenda">${agenda}</div>`;
 }
 
@@ -410,7 +411,7 @@ function comboState(){
     const when=o.valid.map(s=>s.day+' '+disp(s.s)+'–'+disp(s.e)).join(' · '), rooms=[...new Set(o.valid.map(s=>s.venue).filter(Boolean))].join(', ');
     const opts=c.options.map((x,j)=>({v:String(j),t:esc(optLabel(c,j))+' · '+esc(x.valid.map(s=>s.day+' '+disp(s.s)).join(', '))}));
     return `<div class="crs" id="crs-${ix}"><span class="ix">[${pad2(ix+1)}]</span>
-    <div><div class="nm">${esc(c.name)} <span class="pill">${esc(c.cat||'Other')}</span></div><div class="muted">${esc(o.faculty||'')}${o.faculty&&rooms?' · ':''}${esc(rooms)}</div></div>
+    <div><div class="nm">${esc(c.name)} <span class="pill ${catClass(c.cat)}">${esc(c.cat||'Other')}</span></div><div class="muted">${esc(o.faculty||'')}${o.faculty&&rooms?' · ':''}${esc(rooms)}</div></div>
     <div>${multi?ddHtml(`data-choose-sel="${esc(c.key)}" aria-label="Section for ${esc(c.name)}"`,opts,String(i),'','sm'):`<div class="muted">${esc(when)}</div>`}${c.cat!=='Core'?`<div style="margin-top:8px"><button class="lk" data-act="drop" data-key="${esc(c.key)}">Remove ↴</button></div>`:''}</div></div>`;}).join('');
   return `<div class="courses"><span class="label"><i class="mk"></i>Your courses</span><div style="margin-top:18px">${restore}${rows}</div></div>`;
 }function generate(){
@@ -466,7 +467,7 @@ function vResult(){
   const sel=S.selLabel||[S.sel.major&&'Major: '+S.sel.major,S.sel.minor&&'Minor: '+S.sel.minor,S.sel.core&&'Core: '+S.sel.core].filter(Boolean).join(' · ')||'No selections';
   const conflictHtml=conflicts.length?`<div class="notice bad" role="alert">${conflicts.map(c=>`${esc(dispName(c.a))} and ${esc(dispName(c.b))} overlap on ${c.a.day} from ${disp(c.ov.s)} to ${disp(c.ov.e)}.`).join('<br>')}</div>`:'';
   const list=active.slice().sort((a,b)=>DAY_NAMES.indexOf(a.day)-DAY_NAMES.indexOf(b.day)||a.s-b.s);
-  const listHtml=`<div class="scroll"><table><thead><tr><th>Course</th><th>Type</th><th>Day</th><th>Time</th><th>Faculty</th><th>Classroom</th></tr></thead><tbody>${list.map(s=>`<tr><td>${esc(dispName(s))}</td><td><span class="pill">${esc(s.cat||'Other')}</span></td><td>${s.day}</td><td>${disp(s.s)}–${disp(s.e)}</td><td>${esc(s.faculty||'')}</td><td>${esc(s.venue||s.room||'')}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">No classes chosen yet.</td></tr>'}</tbody></table></div>`;
+  const listHtml=`<div class="scroll"><table><thead><tr><th>Course</th><th>Type</th><th>Day</th><th>Time</th><th>Faculty</th><th>Classroom</th></tr></thead><tbody>${list.map(s=>`<tr><td>${esc(dispName(s))}</td><td><span class="pill ${catClass(s.cat)}">${esc(s.cat||'Other')}</span></td><td>${s.day}</td><td>${disp(s.s)}–${disp(s.e)}</td><td>${esc(s.faculty||'')}</td><td>${esc(s.venue||s.room||'')}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">No classes chosen yet.</td></tr>'}</tbody></table></div>`;
   const nav=cs?`<div class="combo"><span class="combo-count" aria-live="polite">${cs.pos}</span>${cs.n>1?'<button class="btn nav" data-act="prevcombo">↰ Prev</button><button class="btn nav" data-act="nextcombo">Next ↳</button>':''}</div>`:'';
   const tabs=`<div class="tabs" role="tablist"><button role="tab" class="${view==='schedule'?'on':''}" data-act="view" data-v="schedule">Schedule</button><button role="tab" class="${view==='list'?'on':''}" data-act="view" data-v="list">List</button></div>`;
   return `<div class="res-head"><p class="title">${esc(P?[P.div,P.major,P.minor].filter(Boolean).join(' · '):sel)}</p><button class="lk" data-act="tosel">Change selections</button></div>
@@ -485,6 +486,7 @@ document.addEventListener('click',ev=>{
   else if(a==='how'){const el=document.getElementById('how'); if(el) el.scrollIntoView({behavior:'smooth'});}
   else if(a==='menu'){const open=!document.body.classList.contains('menu-open'); setMenu(open); const mb=document.querySelector('.menu-btn b'); if(mb) mb.textContent=open?'Close':'Menu';}
   else if(a==='nav'){const to=b.dataset.to; setMenu(false); const mb=document.querySelector('.menu-btn b'); if(mb) mb.textContent='Menu'; if(to==='how'){const go2=()=>{const el=document.getElementById('how'); if(el) el.scrollIntoView({behavior:'smooth'});}; if(S.step!=='landing'){go('landing'); setTimeout(go2,500);} else go2();} else go(to);}
+  else if(a==='theme'){applyTheme(b.dataset.mode); document.querySelectorAll('#theme-tabs button').forEach(x=>x.classList.toggle('on',x.dataset.mode===b.dataset.mode));}
   else if(a==='galf'){S.galF=b.dataset.f; applyGalFilter();}
   else if(a==='addspec'){const inp=document.getElementById('custom-name'), nmv=(inp&&inp.value||'').trim(); if(!nmv) return; S.custom.push({id:'c'+(S.custom.length+1)+'-'+Date.now().toString(36),name:nmv}); refresh();}
   else if(a==='backhome'){history.pushState(null,'','/'); go('landing');}

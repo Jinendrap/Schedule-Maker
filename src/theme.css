@@ -1,20 +1,45 @@
 /* ==========================================================================
    THEME FILE: colours, fonts, type scale and motion tokens live here.
-   Taken from the "Mila Stone" Framer template (project "SM Ref").
-   To restyle the site, change the values below. Layout is in styles.css.
+   Based on the "Mila Stone" Framer template (project "SM Ref"), which gets its colour from
+   photographs on a black page. Here the photo colours become the palette below.
+   Dark is the default; light is switched on with data-theme="light" (menu > Theme).
+   To restyle the site, change the values in this file. Layout is in styles.css.
    ========================================================================== */
 :root {
-  /* colour styles */
-  --background: #000000;   /* page */
-  --surface: #161615;      /* cards, hover fills */
-  --text: #f2f2ef;         /* the only light colour */
-  --muted: #8a8a85;        /* labels and meta */
-  --line: #262624;         /* dividers and input lines */
-  --faint: #545450;        /* placeholders */
-  --ink: #0a0a0a;          /* menu panel, text on paper */
+  color-scheme: dark;
+
+  /* neutral colour styles (dark) */
+  --background: #000000;
+  --surface: #161615;
+  --text: #f2f2ef;
+  --muted: #8a8a85;
+  --line: #262624;
+  --faint: #545450;
+  --ink: #0a0a0a;          /* menu panel, dropdown list, text on paper buttons */
   --paper: #f2f2ef;        /* light buttons */
+  --paper-hover: #d4d4d0;
+  --on-paper-muted: #55554f;
   --dim: #3c3c3a;          /* idle menu links */
   --error: #c8402a;
+  --grain: #ffffff;
+  --grain-opacity: .4;
+
+  /* photo colours, the same in both themes: home bubbles and the "now showing" tile.
+     --cN is the fill, --cN-t the text on it */
+  --silver: #c9cccb;
+  --c1: #2358c7; --c1-t: #f4f6ff;   /* cobalt blue */
+  --c2: #54702d; --c2-t: #f3f7ea;   /* moss green */
+  --c3: #6a4fc4; --c3-t: #f6f3ff;   /* violet */
+  --c4: #0e5a66; --c4-t: #eafafb;   /* deep teal */
+  --c5: #86b9ea; --c5-t: #0a1a2b;   /* sky blue */
+  --c6: #e07a99; --c6-t: #2a0a14;   /* rose */
+  --c7: #e5812f; --c7-t: #2a1204;   /* orange */
+
+  /* timetable cards by type (dark): card fill, and the bar / label colour */
+  --core-bg: #1a2a52;  --core-bar: #5d8dff;
+  --major-bg: #2a3d1e; --major-bar: #9ccc5a;
+  --minor-bg: #35284f; --minor-bar: #ab93ff;
+  --other-bg: #4a2f1b; --other-bar: #ff9f55;
 
   /* type */
   --font: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -37,6 +62,30 @@
   /* motion */
   --ease: cubic-bezier(.19, 1, .22, 1);
   --ease-roll: cubic-bezier(.7, 0, .2, 1);
+}
+
+/* light theme */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f4f3ee;
+  --surface: #e9e7e0;
+  --text: #0a0a0a;
+  --muted: #6a6a64;
+  --line: #d6d4cc;
+  --faint: #a6a49c;
+  --ink: #f4f3ee;
+  --paper: #0a0a0a;
+  --paper-hover: #2c2c2a;
+  --on-paper-muted: #a6a49c;
+  --dim: #cfcdc5;
+  --error: #b83a24;
+  --grain: #000000;
+  --grain-opacity: .2;
+
+  --core-bg: #d6e3ff;  --core-bar: #2358c7;
+  --major-bg: #dcebc3; --major-bar: #4f7a1d;
+  --minor-bg: #e5dcff; --minor-bar: #6a4fc4;
+  --other-bg: #ffe2c8; --other-bar: #c75f10;
 }
 
 /* tablet (810px to 1199px) */

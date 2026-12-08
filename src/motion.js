@@ -226,7 +226,9 @@ function makeTile(size, amount, color) {
 function initGrain({ amount = 0.5, opacity = 0.4, tile = 220, drift = 10, glow = 280, glowStrength = 0.45 } = {}) {
   const host = document.getElementById('grain');
   if (!host) return;
-  const url = `url(${makeTile(tile, amount, '#ffffff')})`;
+  const cs = getComputedStyle(document.documentElement);
+  const url = `url(${makeTile(tile, amount, cs.getPropertyValue('--grain').trim() || '#ffffff')})`;
+  opacity = parseFloat(cs.getPropertyValue('--grain-opacity')) || opacity;
   host.innerHTML = '<div class="base"></div><div class="lit"></div>';
   const base = host.querySelector('.base'), light = host.querySelector('.lit');
   [base, light].forEach((d) => { d.style.backgroundImage = url; d.style.backgroundSize = `${tile}px ${tile}px`; d.style.inset = `-${drift + 2}px`; });
@@ -322,10 +324,25 @@ export function setMenu(open) {
 
 /* ---------- entry points ---------- */
 export function initGlobalMotion() {
-  initGrain(); initScramble(); initDropdowns(); smoothScroll(0.5);
+  initTheme(); initScramble(); initDropdowns(); smoothScroll(0.5);
 }
 export function initMotion(root) {
   prepareRoll(document.body);
   if (!reduced()) { titleReveal(root); shutterReveal(root); gridReveal(root); }
   root.querySelectorAll('[data-globe]').forEach((h) => mountGlobe(h));
+}
+
+/* ---------- theme: auto (follows the device), light or dark; remembered in this browser ---------- */
+export const refreshGrain = () => initGrain();
+export const themeMode = () => document.documentElement.dataset.mode || 'dark';
+export function applyTheme(mode) {
+  try { localStorage.setItem('sm-theme', mode); } catch (e) { /* private mode: not remembered */ }
+  const root = document.documentElement, light = mode === 'light' || (mode === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
+  root.dataset.mode = mode; root.dataset.theme = light ? 'light' : 'dark';
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = light ? '#f4f3ee' : '#000000';
+  refreshGrain();
+}
+function initTheme() {
+  applyTheme(themeMode());
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (themeMode() === 'auto') applyTheme('auto'); });
 }

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta name="description" content="Turn your college master timetable into your personal schedule. Everything runs in your browser.">
 <title>Schedule Maker</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>html,body{background:#000;margin:0}</style>
+<script>try{var m=localStorage.getItem('sm-theme')||'dark',d=document.documentElement;d.dataset.mode=m;d.dataset.theme=(m==='light'||(m==='auto'&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark'}catch(e){}</script>
 </head>
 <body data-step="landing">
 <div id="grain" aria-hidden="true"></div>

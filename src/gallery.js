@@ -18,7 +18,7 @@ export function mountGallery(host, { items, onOpen, onHover, orbitSeconds = 110 
   const n = items.length;
   const bubs = items.map((it, i) => {
     const el = document.createElement('button');
-    el.type = 'button'; el.className = 'bub'; el.setAttribute('aria-label', it.name);
+    el.type = 'button'; el.className = 'bub'; el.dataset.c = String((i % 7) + 1); el.setAttribute('aria-label', it.name);
     el.innerHTML = `<small>[${it.idx}]</small><b>${it.short}</b>`;
     host.appendChild(el);
     return { it, el, i, ang: (i / n) * 360 + 20, vis: 0, target: 1, switchAt: 0, enter: 0, hot: 0, show: true };

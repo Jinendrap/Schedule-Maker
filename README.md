@@ -46,14 +46,22 @@ A plain list of subjects with sections, from a different college, sorted into ma
 ![Another college](docs/screenshots/10-another-college.png)
 
 ### Menu
+The menu also holds the theme switch: Dark (default), Light, or Auto (follows the device). The choice is remembered in the browser.
+
 ![Menu](docs/screenshots/09-menu.png)
+
+### Light theme
+![Light home](docs/screenshots/11-light-home.png)
+![Light select](docs/screenshots/12-light-select.png)
+![Light timetable](docs/screenshots/13-light-timetable.png)
+![Light menu](docs/screenshots/14-light-menu.png)
 
 ### On a phone
 No sideways scrolling: the timetable becomes a day-by-day list.
 
-| Home | Select | Timetable | Day by day | Courses |
-| --- | --- | --- | --- | --- |
-| ![](docs/screenshots/m1-home.png) | ![](docs/screenshots/m2-select.png) | ![](docs/screenshots/m3-timetable.png) | ![](docs/screenshots/m4-agenda.png) | ![](docs/screenshots/m5-courses.png) |
+| Home | Select | Timetable | Day by day | Courses | Light |
+| --- | --- | --- | --- | --- | --- |
+| ![](docs/screenshots/m1-home.png) | ![](docs/screenshots/m2-select.png) | ![](docs/screenshots/m3-timetable.png) | ![](docs/screenshots/m4-agenda.png) | ![](docs/screenshots/m5-courses.png) | ![](docs/screenshots/m6-light-agenda.png) |
 
 ## Run it on your computer
 
@@ -76,9 +84,12 @@ Netlify works the same way: build command `npm run build`, publish directory `di
 ## The look and the motion
 
 The design follows the "Mila Stone" Framer template: black page, huge uppercase titles, hairline
-dividers, square markers, grain, sharp corners (32px rounding only on hover).
+dividers, square markers, grain, sharp corners (32px rounding only on hover). The template gets its
+colour from photographs; here the same colours (cobalt, moss green, violet, teal, sky blue, rose,
+orange and silver) colour the home bubbles and the timetable cards (Core blue, Major green,
+Minor violet). There is a dark theme (default) and a light theme, switched from the menu.
 
-All colours, fonts and the type scale are in `src/theme.css`. Layout and components are in
+All colours (both themes), fonts and the type scale are in `src/theme.css`. Layout and components are in
 `src/styles.css`. To apply a new design, change `theme.css` first.
 
 Animations (all in `src/motion.js` and `src/gallery.js`, all switched off for visitors who ask their
